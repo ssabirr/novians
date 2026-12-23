@@ -12,8 +12,7 @@
     {
       "binding": "DB",
       "database_name": "novians",
-      // Replaced with the real id when the Cloudflare database is created.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "9e633aa5-52cb-43cf-aa89-efa6b07bd918",
       "migrations_dir": "migrations"
     }
   ]
