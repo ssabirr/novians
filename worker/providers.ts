@@ -57,7 +57,7 @@ async function hardcover<T>(env: Env, query: string, variables: object): Promise
     body: JSON.stringify({ query, variables }),
     signal: AbortSignal.timeout(TIMEOUT),
   });
-  if (!res.ok) throw new Error(`Hardcover answered ${res.status}`);
+  if (!res.ok) throw new Error(`Hardcover answered ${res.status}: ${(await res.text()).slice(0, 300)}`);
   const json = await res.json<{ data?: T; errors?: { message: string }[] }>();
   if (!json.data) throw new Error(`Hardcover: ${json.errors?.[0]?.message ?? "no data"}`);
   return json.data;
